@@ -42,6 +42,7 @@
 #include "schema_3_0_0.hpp"
 #include "schema_3_0_1.hpp"
 #include "schema_3_0_2.hpp"
+#include "schema_3_0_3.hpp"
 
 namespace djinterop::engine::schema
 {
@@ -116,6 +117,8 @@ std::unique_ptr<schema_creator_validator> make_schema_creator_validator(
             return std::make_unique<schema_3_0_1>();
         case engine_schema::schema_3_0_2:
             return std::make_unique<schema_3_0_2>();
+        case engine_schema::schema_3_0_3:
+            return std::make_unique<schema_3_0_3>();
     }
 
     throw unsupported_operation{
@@ -245,6 +248,10 @@ engine_schema detect_schema(
                         case 0: return engine_schema::schema_3_0_0;
                         case 1: return engine_schema::schema_3_0_1;
                         case 2: return engine_schema::schema_3_0_2;
+                        case 3: return engine_schema::schema_3_0_3;
+                        default:
+                            throw unsupported_database{
+                                make_err_message(version)};
                     }
                 default: throw unsupported_database{make_err_message(version)};
             }
